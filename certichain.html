@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <title>CertiChain | Futuristic Blockchain Credential Verification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and Base */
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #ddd;
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1500;
+      backdrop-filter: saturate(180%) blur(16px);
+      background: rgba(25, 35, 48, 0.8);
+      padding: 15px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 7px 25px -10px rgba(0, 0, 0, 0.7);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .navbar .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.6rem;
+      letter-spacing: 0.2em;
+      color: #00aaff;
+      user-select: none;
+    }
+    .nav-links a {
+      margin: 0 18px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #eee;
+      position: relative;
+      padding-bottom: 6px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: #00aaff;
+      left: 0;
+      bottom: 0;
+      transition: width 0.3s ease;
+      border-radius: 5px;
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus::after {
+      width: 100%;
+    }
+    .get-started {
+      background: #00aaff;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 32px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 15px #00aaffaa;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    .get-started:hover {
+      background: #008ecc;
+      box-shadow: 0 0 25px #00aaffee;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 38px auto 72px auto;
+      padding: 18px 28px;
+      backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(25, 35, 48, 0.5);
+      border-radius: 16px;
+      box-shadow: 0 0 36px -6px rgba(0, 170, 255, 0.5);
+    }
+
+    /* Home Section */
+    .grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 3.4rem;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      color: #00cfff;
+      margin-bottom: 18px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #d0e7ffcc;
+      margin-bottom: 24px;
+    }
+    .btn-group {
+      margin-top: 18px;
+    }
+    .primary-btn, .secondary-btn {
+      padding: 14px 32px;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: background 0.3s ease, box-shadow 0.4s ease;
+      margin-right: 20px;
+    }
+    .primary-btn {
+      background: #00cfff;
+      color: #020e23;
+      box-shadow: 0 0 16px #00cfffbb;
+      text-transform: uppercase;
+    }
+    .primary-btn:hover {
+      background: #0098bd;
+      box-shadow: 0 0 30px #00dfffdd;
+    }
+    .secondary-btn {
+      background: transparent;
+      color: #00cfff;
+      border: 2px solid #00cfff;
+      text-transform: uppercase;
+    }
+    .secondary-btn:hover {
+      background: #00cfff11;
+      box-shadow: 0 0 20px #00cfff88;
+    }
+    
+    /* Image */
+    .grid img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 0 28px #00aaff99;
+      filter: drop-shadow(0 8px 12px #0f405c88);
+      transform-style: preserve-3d;
+    }
+
+    /* Solution Cards */
+    .solutions {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 26px;
+    }
+    .solution-card {
+      background: rgba(255 255 255 / 0.1);
+      border-radius: 16px;
+      padding: 28px 22px 32px 22px;
+      box-shadow: 0 0 36px -10px #00cfffaa;
+      backdrop-filter: saturate(180%) blur(12px);
+      cursor: default;
+      transition: transform 0.3s ease;
+    }
+    .solution-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 36px -4px #00cfffee;
+      background: rgba(255 255 255 / 0.15);
+    }
+    .solution-card .icon {
+      display: flex;
+      justify-content: center;
+      font-size: 2.6rem;
+      margin-bottom: 16px;
+      color: #00f6ffcc;
+      user-select: none;
+    }
+    .solution-card b {
+      font-size: 1.15rem;
+      display: block;
+      margin-bottom: 12px;
+      color: #c0f9ffdd;
+    }
+    .solution-card p {
+      font-size: 1rem;
+      color: #bde3ffff;
+    }
+
+    /* Highlight & Footer */
+    .highlight {
+      margin: 72px -32px 40px -32px;
+      padding: 48px 32px;
+      border-radius: 32px 0 0 32px;
+      background: linear-gradient(135deg, #00f6ff77 0%, #005f8dcc 100%);
+      color: #002733dd;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.8rem;
+      box-shadow: 0 0 68px -6px #00cfffcc;
+      user-select: none;
+      text-shadow: 0 0 10px #00ffffaa;
+    }
+    .highlight p {
+      max-width: 520px;
+      margin: 18px auto 0 auto;
+      font-weight: 400;
+      font-size: 1rem;
+      color: #ccf4ffcc;
+    }
+    .footer {
+      text-align: center;
+      color: #70d1ff88;
+      font-size: 0.9rem;
+      user-select: none;
+      margin-bottom: 22px;
+    }
+
+    /* Upload Panel */
+    .upload-panel {
+      max-width: 540px;
+      margin: 36px auto 12px auto;
+      padding: 28px 18px;
+      background: rgba(0, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: inset 0 0 12px #00d0ffdd;
+      cursor: pointer;
+      border: 2.5px dashed #00cfffcc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: border-color 0.3s ease, box-shadow 0.4s ease;
+    }
+    .upload-panel:hover {
+      border-color: #00ffffcc;
+      box-shadow: inset 0 0 18px #00ffffdd;
+    }
+    .upload-panel .icon {
+      font-size: 3rem;
+      color: #00cfffcc;
+      margin-bottom: 20px;
+    }
+    .upload-panel .desc {
+      font-size: 1.2rem;
+      color: #ccf3ffcc;
+      user-select: none;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .upload-panel input[type='file'] {
+      display: none;
+    }
+    .upload-panel button {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 32px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      background: #00eaff;
+      color: #022331cc;
+      box-shadow: 0 0 20px #00eaffaa;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    .upload-panel button:hover {
+      background: #00c2ff;
+      box-shadow: 0 0 36px #00c2ffbb;
+    }
+
+    /* Upload Section Text */
+    .upload-section-info {
+      background: rgba(0, 255, 255, 0.05);
+      max-width: 760px;
+      margin: 32px auto 0 auto;
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 0 48px -6px #00d8ffdd;
+      color: #a1e9ffcc;
+      font-weight: 400;
+      font-size: 1.06rem;
+      line-height: 1.7;
+      text-align: justify;
+    }
+    .upload-section-info h2 {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #66daffdd;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    /* Verify Section */
+    .verify-panel {
+      max-width: 540px;
+      margin: 32px auto;
+      background: rgba(0, 255, 255, 0.1);
+      padding: 40px 24px 36px 24px;
+      border-radius: 16px;
+      box-shadow: inset 0 0 18px #00b2fca3;
+      user-select: none;
+    }
+    .verify-panel-inner label {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #4fe5ffdd;
+      display: block;
+      margin-bottom: 12px;
+      user-select: text;
+    }
+    .verify-panel-inner input[type='text'] {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      background: rgba(0, 255, 255, 0.15);
+      border: 2.2px solid #00aaff99;
+      color: #e8faff;
+      font-weight: 400;
+      transition: border-color 0.3s ease;
+      user-select: text;
+    }
+    .verify-panel-inner input[type='text']:focus {
+      border-color: #66d2ffcc;
+      outline: none;
+      background: rgba(0, 255, 255, 0.25);
+    }
+    .verify-panel-inner button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 16px 0;
+      border-radius: 32px;
+      background: #00cfffcc;
+      border: none;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #011d28dd;
+      cursor: pointer;
+      box-shadow: 0 0 28px #0099cccc;
+      text-transform: uppercase;
+      user-select: none;
+      transition: background 0.3s ease;
+    }
+    .verify-panel-inner button:hover {
+      background: #0099cccc;
+      box-shadow: 0 0 36px #0077bbbb;
+    }
+    .result-success {
+      margin-top: 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #4ee520cc;
+      text-shadow: 0 0 6px #4ee520bb;
+      user-select: none;
+    }
+    .result-fail {
+      margin-top: 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #e5242dcc;
+      text-shadow: 0 0 6px #e5242dbb;
+      user-select: none;
+    }
+
+    /* Misc */
+    h2 {
+      font-weight: 700;
+      color: #4fe5ffcc;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      user-select: text;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">✦ Logo</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#upload-certificate">Upload Certificate</a>
+      <a href="#verify-certificate">Verify Certificate</a>
+      <a href="#about">About</a>
+    </div>
+    <button class="get-started">Get Started</button>
+  </nav>
+
+  <section id="home" class="container">
+    <div class="grid">
+      <div>
+        <h1>CertiChain:<br>Securing Your Credentials with Blockchain Trust</h1>
+        <p>Combat fake certificates and establish unwavering trust in qualifications.<br>CertiChain leverages blockchain to provide secure, immutable verification for academic, professional, and personal credentials.</p>
+        <div class="btn-group">
+          <button class="primary-btn" onclick="document.getElementById('upload-certificate').scrollIntoView({behavior:'smooth'})">Upload Certificate</button>
+          <button class="secondary-btn" onclick="document.getElementById('verify-certificate').scrollIntoView({behavior:'smooth'})">Verify Certificate</button>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1556741533-f6acd6477ff3?auto=format&fit=crop&w=300&q=80" alt="Blockchain Illustration" />
+      </div>
+    </div>
+
+    <h2>The Escalating Challenge of Fake Certificates</h2>
+    <p>In today's interconnected world, the proliferation of fraudulent academic and professional certificates poses a significant threat to trust and integrity across industries.<br>
+      These fakes undermine legitimate achievements, devalue qualifications, and introduce risks into hiring processes, regulatory compliance, and public safety.<br>
+      From forged diplomas to fabricated professional licenses, the ease of digital reproduction makes it increasingly difficult for organizations and individuals to verify authenticity, leading to substantial financial losses and reputational damage.
+    </p>
+
+    <h2>CertiChain's Blockchain-Powered Solution</h2>
+    <div class="solutions">
+      <article class="solution-card">
+        <div class="icon">🔒</div>
+        <b>Secure Hash Storage</b>
+        <p>Every certificate is converted to a hash key and stored on the blockchain, ensuring tamper-resistance and transparency.</p>
+      </article>
+      <article class="solution-card">
+        <div class="icon">🔗</div>
+        <b>Immutable Records</b>
+        <p>Once on blockchain, records can't be altered or erased. Credentials remain permanently accessible and verifiable.</p>
+      </article>
+      <article class="solution-card">
+        <div class="icon">⚡</div>
+        <b>Instant Verification</b>
+        <p>Scan, upload, or check certificates instantly. Employers, schools, and individuals can verify authenticity any time.</p>
+      </article>
+    </div>
+
+    <div class="highlight">
+      <h2>Ready to Protect Your Credentials?</h2>
+      <p>Join the future of verifiable trust and secure your qualifications against fraud.</p>
+      <div class="btn-group">
+        <button class="primary-btn" onclick="document.getElementById('upload-certificate').scrollIntoView({behavior:'smooth'})">Upload Your Certificate</button>
+        <button class="secondary-btn" onclick="document.getElementById('verify-certificate').scrollIntoView({behavior:'smooth'})">Verify a Certificate</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="upload-certificate" class="container">
+    <h2>Upload Your Certificate</h2>
+    <p>Securely upload your certificate file to generate its unique cryptographic hash and store it on the CertiChain blockchain simulation.</p>
+    <div class="upload-panel" onclick="document.getElementById('certificateFile').click()">
+      <div class="upload-panel-inner">
+        <div class="icon">&#128193;</div>
+        <div class="desc">Drag &amp; drop your certificate file here<br />or click the button below to browse</div>
+        <input type="file" id="certificateFile" accept=".txt,.pdf,.doc,.docx" onchange="hashCertificate(event)" />
+        <button onclick="document.getElementById('certificateFile').click(); event.stopPropagation();">Browse Files</button>
+      </div>
+    </div>
+    <div id="hashResult" style="margin-top: 12px; font-weight: 600; letter-spacing: 0.05em;"></div>
+
+    <div class="upload-section-info">
+      <h2>How CertiChain Works</h2>
+      <p>
+        CertiChain utilizes a simulated blockchain to assure the integrity and authenticity of your certificates. When you upload a certificate, it's processed to generate a unique, tamper-proof cryptographic hash. This hash acts as a digital fingerprint for your document.<br/><br/>
+        The generated hash is then securely recorded on our blockchain simulation. This distributed ledger technology ensures that once a hash is recorded, it cannot be deleted, providing an immutable verification record of your certificate’s existence at a specific point in time.<br/><br/>
+        In the future, anyone can verify the authenticity of a certificate by comparing its current hash against the stored one. If the file’s hashes match, the certificate is deemed authentic and untampered, offering a transparent and trustworthy verification process for educational institutions, employers, and legal bodies.
+      </p>
+    </div>
+  </section>
+
+  <section id="verify-certificate" class="container">
+    <h2>Verify Certificate</h2>
+    <p>Paste the hash of the certificate to verify its authenticity. In a real system, this would query the blockchain or database.</p>
+    <div class="verify-panel">
+      <div class="verify-panel-inner">
+        <label for="verifyHashInput">Certificate Hash:</label>
+        <input type="text" id="verifyHashInput" placeholder="Enter certificate hash here" />
+        <button onclick="verifyCertificate()">Verify</button>
+        <div id="verifyResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    &copy; 2025 CertiChain | Quick Links | Resources | Legal
+  </footer>
+
+  <script>
+    // Simple and quick hash demo function
+    function fastHash(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash << 5) - hash + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return hash >>> 0;
+    }
+
+    let storedCertificateHash = null;
+
+    // Generate hash from uploaded file
+    function hashCertificate(event) {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const content = e.target.result;
+        const hash = fastHash(content);
+        storedCertificateHash = hash;
+        const hashResult = document.getElementById('hashResult');
+        hashResult.textContent = 'Certificate hash: ' + hash;
+      };
+      reader.readAsText(file);
+    }
+
+    // Verify input hash
+    function verifyCertificate() {
+      const userHash = document.getElementById('verifyHashInput').value.trim();
+      const result = document.getElementById('verifyResult');
+      if (!userHash) {
+        result.textContent = 'Please enter a hash value.';
+        result.className = 'result-fail';
+        return;
+      }
+      if (userHash === storedCertificateHash?.toString()) {
+        result.textContent = '✅ Certificate is valid and authentic.';
+        result.className = 'result-success';
+      } else {
+        result.textContent = '❌ Certificate could not be verified.';
+        result.className = 'result-fail';
+      }
+    }
+  </script>
+</body>
+</html>
